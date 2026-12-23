@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "status": "approved_transition_vocabulary",
+  "film": {
+    "aspect_ratio": "16:9",
+    "runtime_seconds": {
+      "minimum": 90,
+      "maximum": 120,
+      "planning_target": [106.5, 108]
+    },
+    "audio": {
+      "music": true,
+      "narration": false
+    },
+    "artwork_count": 15,
+    "required_coverage_per_artwork": ["full_work", "detail"]
+  },
+  "priority": {
+    "primary": ["T01", "T02", "T04", "T05", "T06", "T10"],
+    "secondary": ["T03", "T08"],
+    "use_sparingly": ["T07", "T09"]
+  },
+  "transitions": [
+    {
+      "id": "T01",
+      "name": "architectural_occlusion",
+      "method": "camera_and_geometry",
+      "occluders": ["column", "wall_edge", "doorway"],
+      "whitebox_geometry_required": true
+    },
+    {
+      "id": "T02",
+      "name": "artwork_full_frame_push_in_match_cut",
+      "method": "camera_and_edit",
+      "whitebox_geometry_required": false
+    },
+    {
+      "id": "T03",
+      "name": "color_handoff",
+      "method": "composition_and_edit",
+      "whitebox_geometry_required": false
+    },
+    {
+      "id": "T04",
+      "name": "artwork_to_architecture_shape_match",
+      "method": "camera_composition_and_edit",
+      "whitebox_geometry_required": false,
+      "conditional_geometry": "Build the architectural feature only when it is also required by the connected spatial design or another camera shot."
+    },
+    {
+      "id": "T05",
+      "name": "vertical_double_height_hall_transition",
+      "method": "camera_and_geometry",
+      "whitebox_geometry_required": true
+    },
+    {
+      "id": "T06",
+      "name": "controlled_lighting_reveal",
+      "method": "lighting_and_camera",
+      "whitebox_geometry_required": "only_if_light_occlusion_requires_it"
+    },
+    {
+      "id": "T07",
+      "name": "whip_pan",
+      "method": "camera_and_optional_post",
+      "whitebox_geometry_required": false,
+      "usage": "rare; use only at a motivated musical accent"
+    },
+    {
+      "id": "T08",
+      "name": "foreground_occlusion_depth_of_field_reveal",
+      "method": "camera_and_optional_focus_post",
+      "whitebox_geometry_required": "real_foreground_object_if_used"
+    },
+    {
+      "id": "T09",
+      "name": "three_detail_rapid_relay",
+      "method": "edit",
+      "whitebox_geometry_required": false,
+      "usage": "sparingly; does not replace required coverage for all 15 artworks"
+    },
+    {
+      "id": "T10",
+      "name": "final_3x5_artwork_overview",
+      "method": "layout_or_compositing",
+      "whitebox_geometry_required": false,
+      "artwork_count": 15,
+      "each_artwork_exactly_once": true
+    }
+  ],
+  "artwork_integrity": {
+    "preserve_source_aspect_ratio": true,
+    "full_work_must_not_be_cropped": true,
+    "no_stretch_or_skew": true,
+    "detail_must_be_source_resolution_safe": true,
+    "no_ai_repainting_or_extension": true,
+    "protect_original_color": true
+  },
+  "spatial_scene": {
+    "scene_count": 1,
+    "zones": [
+      "front_exterior_and_entrance",
+      "central_double_height_hall",
+      "gallery_A",
+      "gallery_B",
+      "gallery_C",
+      "connecting_corridors"
+    ],
+    "central_hall_has_partial_upper_level_overlook": true,
+    "corridors_are_camera_route_driven": true
+  },
+  "whitebox_geometry_roles": ["G1_CAMERA", "G2_SPATIAL", "G3_LIGHTING_OCCLUSION"],
+  "solver_policy": {
+    "blender_native_first": true,
+    "external_solver_requires_verified_need_and_smoke_test": true,
+    "do_not_assume_external_solver_installed_or_integrated": true
+  },
+  "acceptance": {
+    "requires_spatial_overview_review": true,
+    "requires_cinematic_camera_review": true,
+    "requires_connectivity_and_camera_clearance_qa": true,
+    "gate_A_auto_approval": false
+  }
+}
